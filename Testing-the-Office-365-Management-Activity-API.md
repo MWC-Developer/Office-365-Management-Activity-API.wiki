@@ -4,9 +4,9 @@ For a small tenant, and for testing purposes, PowerShell can be used both to col
 
 ## Collecting the audit logs
 
-The first step is to [register the application and start the subscriptions](https://github.com/David-Barrett-MS/PowerShell/wiki/Test-ManagementActivityAPI.ps1#register-the-application-in-azure-ad) (no data can be collected before this is done).
+The first step is to [register the application and start the subscriptions](https://github.com/MWC-Developer/Office-365-Management-Activity-API/wiki/Test%E2%80%90ManagementActivityAPI.ps1-Documentation#register-the-application-in-azure-ad) (no data can be collected before this is done).
 
-The audit logs need to be collected continually to ensure none are missed.  For my test tenant, I set up a Windows task to download all the audit logs that became available during the previous day.  The task runs once a day.  The task itself simply calls a PowerShell script which in turns calls [Test-ManagementActivityAPI.ps1](https://github.com/David-Barrett-MS/PowerShell/wiki/Test-ManagementActivityAPI.ps1):
+The audit logs need to be collected continually to ensure none are missed.  For my test tenant, I set up a Windows task to download all the audit logs that became available during the previous day.  The task runs once a day.  The task itself simply calls a PowerShell script which in turns calls [Test-ManagementActivityAPI.ps1](https://github.com/MWC-Developer/Office-365-Management-Activity-API/wiki/Test%E2%80%90ManagementActivityAPI.ps1-Documentation):
 
 ```PowerShell
 $startDate = [DateTime]::Today.AddDays(-6) # The oldest date we can request
@@ -38,7 +38,7 @@ The retrieved logs are dumped in raw format (JSON) to text files in the output f
 
 To query the logs, first of all the raw data needs to be loaded into a queryable collection.  PowerShell makes this very easy (though note that it is inefficient and this technique will not scale up), and I created an array of PowerShell objects (each event being a single object) which can then be queried.
 
-To load the logs into a queryable array, I use the [Get-EventsFromAuditJson.ps1](https://github.com/David-Barrett-MS/PowerShell/blob/main/Office%20365%20Management%20API/Get-EventsFromAuditJson.ps1) script.  e.g.
+To load the logs into a queryable array, I use the [Get-EventsFromAuditJson.ps1](https://github.com/MWC-Developer/Office-365-Management-Activity-API/blob/main/PowerShell/Get-EventsFromAuditJson.ps1) script.  e.g.
 
 ```ps
 .\Get-EventsFromAuditJson.ps1 -SourceFolder "C:\Temp\Management API Data Dump"

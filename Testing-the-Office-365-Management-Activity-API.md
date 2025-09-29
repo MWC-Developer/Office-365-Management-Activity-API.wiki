@@ -64,46 +64,13 @@ ab7b71d7-72e4-416a-8d57-4e44028aaffe         20 2023-01-04T10:42:25 ViewReport  
 
 ## Comparing API data with Purview Export
 
-You can export data from the Purview Portal to a CSV.  This can be used to compare against data collected from the API as the below example shows.  Any events not found in either feed will be added to $missingEvents for further investigation.  If a recent event is missing from the API, likely it is delayed.
+You can export data from the Purview Portal to a CSV.  This can be used to compare against data collected from the API, which the script can automatically do.  This example shows how to compare against a Purview export (it will report on any missing events, and any such events will be made available for further investigation):
 
 ```ps
-$powerevents = $events | where-object -FilterScript { $_.Workload.StartsWith("PowerPlatform") }
-$purviewevents = Import-CSV  -Path "E:\Scripts\demonmaths.co.uk\Analysis\From Purview. (PowerPlatform workload)csv.csv"
-
-# Check each API event is present in Purview export
-$missingEvents = @()
-foreach ($powerevent in $powerevents) {
-	$foundPurviewEvent = $false
-	foreach ($purviewevent in $purviewevents) {
-		if ($powerevent.Id -eq $purviewevent.RecordId) {
-			Write-Host "Found $($purviewevent.RecordId)" -ForegroundColor Green
-			$foundPurviewEvent = $true
-			break;
-		}
-	}
-	if (!$foundPurviewEvent) {
-		$missingEvents += $powerevent
-		Write-Host "Missing from Purview: $($powerevent.Id)" -ForegroundColor Red
-	}
-}
-
-# Check each Purview event is present in API feed
-foreach ($purviewevent in $purviewevents) {	
-	$foundAPIEvent = $false
-	foreach ($powerevent in $powerevents) {
-		if ($powerevent.Id -eq $purviewevent.RecordId) {
-			Write-Host "Found $($powerevent.Id)" -ForegroundColor Green
-			$foundAPIEvent = $true
-			break;
-		}
-	}
-	if (!$foundAPIEvent) {
-		$missingEvents += $purviewevent
-		Write-Host "Missing from API: $($purviewevent.RecordId)" -ForegroundColor Red
-	}
-}
+.\Get-EventsFromAuditJson.ps1 -SourceFolder "E:\Scripts\demonmaths.co.uk\Data" -PurviewExportCompare "E:\Scripts\demonmaths.co.uk\Analysis\From Purview. (PowerPlatform workload)csv.csv" -Deduplicate
 ```
 
+The above also deduplicates the API feed on ingestion, and reports the number of duplicates found.
 
 ## Important notes
 

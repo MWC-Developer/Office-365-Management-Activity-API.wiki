@@ -96,12 +96,6 @@ The will list all the content made available the previous day.  You can add `-Re
 
 `-ListContentDate`: Date for which to retrieve content.
 
-`-RegisterAzureApplication`: If specified, the script attempts to register an application in Azure using the given parameters (and with permission to access Management API logs).
-
-`-AzureApplicationName`: Name of the application to register in Azure (required when -RegisterAzureApplication specified).
-
-`-AzureApplicationRequiredPermissions`: Permissions that the application will require (these are all application permissions as this script authenticates as application).
-
 `-LogFile`: Log file - activity is logged to this file.
 
 `-DebugPath`: HTTP trace file - all HTTP request and responses will be logged to this file.

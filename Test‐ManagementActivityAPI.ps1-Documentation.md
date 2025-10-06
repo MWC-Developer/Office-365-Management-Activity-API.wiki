@@ -8,22 +8,7 @@ The following procedure describes the full process for registering an applicatio
 
 ## Register the application in Azure AD
 
-The manual process to register an application is described here: [Register your application in Azure AD](https://learn.microsoft.com/en-us/office/office-365-management-api/get-started-with-office-365-management-apis#register-your-application-in-azure-ad)
-
-The script can automate this process so long as you have the correct permissions in the tenant.  From a PowerShell console, run the following:
-
-```
-.\Test-ManagementActivityAPI.ps1 -RegisterAzureApplication -AzureApplicationName "ManagementAPITest"
-```
-
-When you run the above, the script will install any PowerShell modules required for the registration (you will be prompted) - AzureAD and any dependencies are required.
-
-Note that by default, the application is registered with all known permissions (so that it can retrieve all reports).  To only enable specific permissions, you can use the `-AzureApplicationRequiredPermissions` parameter to specify.
-
-On successful registration, you will be shown the Tenant Id, application secret key and Azure Application Id.  Make a note of all of these as they are what are needed for further access to the management API.
-
-**IMPORTANT:
-Once the application is registered, you will need to consent to the permissions.  The script doesn't do this part automatically - a global administrator must log into the Azure Portal and grant consent for the new application registration.  If consent isn't granted, all the following steps will fail (with a permission error).**
+Register your application as described here: [Register your application in Azure AD](https://learn.microsoft.com/en-us/office/office-365-management-api/get-started-with-office-365-management-apis#register-your-application-in-azure-ad)
 
 ## Start the subscription
 
